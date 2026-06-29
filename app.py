@@ -1,8 +1,7 @@
 import streamlit as st
 import time
 
-# 1. Cấu hình trang (Phải đặt ở dòng đầu tiên)
-st.set_page_config(page_title="Hệ Thống Thẩm Định Doanh Nghiệp", page_icon="🏢", layout="wide")
+# 1. Cấu hình trang (Phải đặt ở dòng đầ
 
 # 2. Nhúng CSS tuỳ chỉnh để làm đẹp giao diện
 st.markdown("""
@@ -81,33 +80,16 @@ with col2:
 st.write("") # Tạo khoảng trắng
 
 # 5. Xử lý tính toán với hiệu ứng UI
-if st.button("🚀 BẮT ĐẦU PHÂN TÍCH & XÉT DUYỆT", use_container_width=True):
+if st.button("🚀 BẮT ĐẦU PHÂN TÍCXÉT DUYỆT", use_container_width=True):
     
-    # Hiệu ứng chờ tạo cảm giác chuyên nghiệp
-    with st.spinner('Hệ thống đang trích xuất dữ liệu và chạy mô hình rủi ro...'):
-        time.sleep(1.5) # Dừng 1.5 giây để tạo hiệu ứng
-        
-        # Tính toán
-        goc_hang_nam = STV / TGV
-        lai_hang_nam = STV * (LSV / 100)
-        tong_no_hang_nam = goc_hang_nam + lai_hang_nam
-        DSCR = LNST / tong_no_hang_nam if tong_no_hang_nam > 0 else float('inf')
-        LTV = STV / GTTSDB
-
-        st.divider()
-        st.subheader("📈 KẾT QUẢ PHÂN TÍCH CHỈ SỐ")
-        
-        # Hiển thị các chỉ số với khối Card (đã được CSS ở trên)
-        col3, col4, col5 = st.columns(3)
-        col3.metric(label="Tỷ lệ cấp tín dụng (LTV)", value=f"{LTV * 100:.2f}%", delta="Mức an toàn: < 80%", delta_color="normal" if LTV <= 0.8 else "inverse")
+    # Hiệu ứng chờ tạo cảm giác c
         col4.metric(label="Hệ số trả nợ (DSCR)", value=f"{DSCR:.2f}x", delta="Mức an toàn: > 1.2x", delta_color="normal" if DSCR >= 1.2 else "inverse")
         col5.metric(label="Nghĩa vụ nợ hàng năm", value=f"{tong_no_hang_nam:,.0f} Tr")
 
         # Trực quan hoá thanh tiến trình cho LTV
         st.write("**Trạng thái Tài sản đảm bảo (LTV):**")
         ltv_progress = min(LTV, 1.0) # Đảm bảo thanh tiến trình không vượt quá 100%
-        progress_bar = st.progress(0)
-        for percent_complete in range(int(ltv_progress * 100)):
+        progress_bar = st.progres
             time.sleep(0.01)
             progress_bar.progress(percent_complete + 1)
             
@@ -127,5 +109,4 @@ if st.button("🚀 BẮT ĐẦU PHÂN TÍCH & XÉT DUYỆT", use_container_width
         elif ROA < 3.0 or ROE < 8.0:
             st.info("#### ⚠️ PHÊ DUYỆT CÓ ĐIỀU KIỆN\n**Lưu ý:** Đảm bảo khả năng trả nợ (DSCR an toàn) nhưng hiệu quả sinh lời (ROA/ROE) thấp. Yêu cầu chuyên viên kiểm soát chặt chẽ mục đích sử dụng vốn.")
         else:
-            st.success("#### ✅ ĐỒNG Ý CẤP TÍN DỤNG\n**Đánh giá:** Hồ sơ xuất sắc. Doanh nghiệp có hiệu quả hoạt động tốt (ROA, ROE cao), khả năng trả nợ an toàn và TSĐB đầy đủ.")
-            st.balloons() # Hiệu ứng bóng bay chúc mừng khi hồ sơ được duyệt
+            st.success("#### ✅ ĐỒNG Ý CẤP TÍN DỤNG\n**Đánh giá:** Hồ sơ xuất sắc. Doanh nghiệp có hiệu quả hoạt động tốt (ROA, ROE cao), khả năng trả nợ an toàn và  ứng bóng bay chúc mừng khi hồ sơ được duyệt
