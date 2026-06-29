@@ -15,7 +15,6 @@ st.markdown("""
     /* Làm đẹp nút bấm Xét Duyệt */
     div.stButton > button:first-child {
         background-color: #0056b3;
-        color: white;
         font-size: 18px;
         font-weight: bold;
         border-radius: 8px;
